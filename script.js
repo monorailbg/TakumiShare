@@ -44,6 +44,8 @@
         el.textContent = text;
       } else if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
         el.placeholder = text;
+      } else if (el.tagName === 'META') {
+        el.setAttribute('content', text);
       } else {
         el.textContent = text;
       }
@@ -67,8 +69,56 @@
   }
 
   langButtons.forEach(btn =>
-    btn.addEventListener('click', () => applyLanguage(btn.dataset.lang))
+    btn.addEventListener('click', () => {
+      applyLanguage(btn.dataset.lang);
+      refreshTestimonialLabels();
+    })
   );
+
+  // ── Currency toggle ────────────────────────────────────────────
+  const currencyButtons = document.querySelectorAll('.currency-btn');
+  const savedCurrency   = localStorage.getItem('ut-currency') || 'jpy';
+
+  function applyCurrency(currency) {
+    localStorage.setItem('ut-currency', currency);
+
+    currencyButtons.forEach(btn =>
+      btn.classList.toggle('active', btn.dataset.currency === currency)
+    );
+
+    document.querySelectorAll('.price-figure').forEach(el => {
+      const value = el.dataset[currency];
+      if (value) el.textContent = value;
+    });
+  }
+
+  currencyButtons.forEach(btn =>
+    btn.addEventListener('click', () => applyCurrency(btn.dataset.currency))
+  );
+
+  applyCurrency(savedCurrency);
+
+  // ── Testimonial expand/collapse ───────────────────────────────
+  function refreshTestimonialLabels() {
+    document.querySelectorAll('.testimonial-toggle').forEach(btn => {
+      const card = btn.closest('.testimonial-card');
+      const expanded = card.classList.contains('is-expanded');
+      const key = (expanded ? 'less' : 'more') + currentLang.charAt(0).toUpperCase() + currentLang.slice(1);
+      btn.textContent = btn.dataset[key];
+    });
+  }
+
+  document.querySelectorAll('.testimonial-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.testimonial-card');
+      const excerpt = card.querySelector('.testimonial-excerpt');
+      const full = card.querySelector('.testimonial-full');
+      const expanded = card.classList.toggle('is-expanded');
+      excerpt.hidden = expanded;
+      full.hidden = !expanded;
+      refreshTestimonialLabels();
+    });
+  });
 
   // ── Sticky header ─────────────────────────────────────────────
   const header = document.getElementById('header');
@@ -193,5 +243,12 @@
   // ── Contact form ─────────────────────────────────────────────
   // Submission is handled by Formspree via data-fs-* attributes.
   // The success/error messages use data-de/data-en for i18n.
+
+  // ── Guest gallery empty-state ───────────────────────────────
+  const guestsGrid  = document.getElementById('guests-grid');
+  const guestsEmpty = document.getElementById('guests-empty');
+  if (guestsGrid && guestsEmpty && guestsGrid.children.length > 0) {
+    guestsEmpty.hidden = true;
+  }
 
 })();
