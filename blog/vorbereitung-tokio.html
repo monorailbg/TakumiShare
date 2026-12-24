@@ -130,6 +130,55 @@
       border-radius: 50px;
       margin-bottom: 8px;
     }
+    .merit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 18px 0 28px;
+    }
+    .merit-col {
+      background: var(--white);
+      border-radius: var(--radius-sm);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+    .merit-col h4 {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 14px;
+    }
+    .merit-col--yes h4 { color: var(--forest); }
+    .merit-col--no h4 { color: var(--text-muted); }
+    .merit-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .merit-col li {
+      font-size: 0.87rem !important;
+      color: var(--text);
+      line-height: 1.55;
+      padding-left: 22px;
+      position: relative;
+      margin-bottom: 0 !important;
+    }
+    .merit-col--yes li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--forest);
+      font-weight: 700;
+    }
+    .merit-col--no li::before {
+      content: '✕';
+      position: absolute;
+      left: 0;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.78rem;
+      top: 1px;
+    }
+    @media (max-width: 600px) {
+      .merit-grid { grid-template-columns: 1fr; }
+    }
     .app-table {
       width: 100%;
       border-collapse: collapse;
@@ -275,25 +324,57 @@
 
         <h2>1. Die Suica-Karte – dein wichtigstes Reisemittel</h2>
 
-        <p>Die <span class="hl">Suica-Karte</span> ist eine aufladbare Prepaid-Karte, die du für fast alle öffentlichen Verkehrsmittel in Japan nutzen kannst: U-Bahn, Busse, Regionalbahnen und sogar viele Lokalzüge. Aber das ist noch nicht alles – du kannst damit auch in Konbinis, an Automaten und in vielen Restaurants bezahlen. Kurzum: Die Suica ist dein Alltagsbegleiter.</p>
+        <p>Die <span class="hl">Suica-Karte</span> ist eine aufladbare Prepaid-Karte, die du für fast alle öffentlichen Verkehrsmittel in Japan nutzen kannst: U-Bahn, Busse, Regionalbahnen und sogar viele Lokalzüge. Aber das ist noch nicht alles – du kannst damit auch in Konbinis, an Automaten und in vielen Restaurants bezahlen. Kurzum: Die Suica ist dein Alltagsbegleiter. Pasmo und Icoca sind einfach andere Anbieter derselben Technik – komplett austauschbar, nimm was verfügbar ist.</p>
 
-        <div class="option-grid">
-          <div class="option-card recommended">
-            <span class="recommended-badge">Empfohlen</span>
-            <h4>Am Flughafen-Automaten</h4>
-            <p>Grüne JR East-Automaten direkt nach der Ankunft. 500 Yen Kaution, direkt 3.000–5.000 Yen aufladen.</p>
+        <h3>Nur für iPhone: Wallet statt extra App</h3>
+        <p>Lad dir <strong>nicht</strong> die separate Suica-App aus dem App Store – füg Suica, Pasmo oder Icoca stattdessen direkt in der <span class="hl">Apple Wallet</span> hinzu (Wallet-App → „+" → Transitkarte). Aufladen geht dann jederzeit per Apple Pay, am Drehkreuz reicht einfach das Handy.</p>
+
+        <div class="merit-grid">
+          <div class="merit-col merit-col--yes">
+            <h4>Vorteile</h4>
+            <ul>
+              <li>Kein Kartenkramen – das Handy reicht am Drehkreuz</li>
+              <li>Jederzeit per Apple Pay aufladbar, auch ohne Automat</li>
+              <li>Guthaben &amp; Verlauf direkt in der Wallet-App sichtbar</li>
+              <li>Kann nicht verloren gehen wie eine physische Karte</li>
+            </ul>
           </div>
-          <div class="option-card">
-            <h4>Suica-App (iPhone)</h4>
-            <p>Aus dem japanischen App Store herunterladen, mit Apple Pay bezahlen. Komfortabel, kein Kartenkramen.</p>
-          </div>
-          <div class="option-card">
-            <h4>Pasmo-Karte</h4>
-            <p>Quasi dasselbe wie Suica, anderer Anbieter. Funktioniert überall gleich – nimm, was du kriegst.</p>
+          <div class="merit-col merit-col--no">
+            <h4>Nachteile</h4>
+            <ul>
+              <li>Funktioniert nur mit iPhone (Apple Wallet)</li>
+              <li>Leerer Akku = kein Zugang zum Drehkreuz</li>
+              <li>Einrichtung dauert beim ersten Mal ein paar Minuten</li>
+              <li>Nicht jede Karte lässt sich mit jeder Apple-ID/Region einrichten – vorher kurz prüfen</li>
+            </ul>
           </div>
         </div>
 
-        <div class="tip-box"><p><strong>Mein Tipp:</strong> Lad immer etwas mehr drauf als du glaubst zu brauchen. Wenn das Guthaben leer ist, blockiert das Drehkreuz – das ist peinlich und du musst dann zum Aufladeautomaten.</p></div>
+        <h3>Android: Karte direkt am Flughafen holen</h3>
+        <p>Für Android ist die Einrichtung über Google Wallet mit einem ausländischen Konto oft umständlich oder gar nicht zuverlässig möglich. Einfacher: Hol dir direkt am Flughafen-Automaten eine <span class="hl">Touristen-Suica (Welcome Suica)</span> oder eine reguläre Suica-Karte.</p>
+
+        <div class="merit-grid">
+          <div class="merit-col merit-col--yes">
+            <h4>Vorteile</h4>
+            <ul>
+              <li>Funktioniert mit jedem Smartphone – oder ganz ohne</li>
+              <li>Kein Akku nötig, einfach an den Leser halten</li>
+              <li>An jedem Automaten in Sekunden aufladbar</li>
+              <li>Reguläre Karte: 500 Yen Pfand bei Rückgabe erstattbar</li>
+            </ul>
+          </div>
+          <div class="merit-col merit-col--no">
+            <h4>Nachteile</h4>
+            <ul>
+              <li>Kann verloren gehen oder vergessen werden</li>
+              <li>Zusätzliches Teil im Portemonnaie</li>
+              <li>Zum Aufladen musst du am Automaten anstehen</li>
+              <li>Welcome Suica: nur 28 Tage gültig, kein Pfand aber auch nicht erstattungsfähig</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tip-box"><p><strong>Mein Tipp:</strong> Egal ob Wallet oder physische Karte – lad immer etwas mehr drauf als du glaubst zu brauchen. Wenn das Guthaben leer ist, blockiert das Drehkreuz – das ist peinlich und du musst dann zum Aufladeautomaten.</p></div>
 
         <h2>2. Japan Rail Pass – lohnt er sich?</h2>
 
@@ -365,7 +446,7 @@
             <tr><td><strong>Hyperdia</strong></td><td>Genaue Zugzeiten und Preise</td></tr>
             <tr><td><strong>Tabelog</strong></td><td>Restaurantbewertungen (japanisches Yelp)</td></tr>
             <tr><td><strong>LINE</strong></td><td>Meistgenutzte Chat-App in Japan</td></tr>
-            <tr><td><strong>Suica-App</strong></td><td>Digitale Suica-Karte (iPhone)</td></tr>
+            <tr><td><strong>Apple Wallet</strong></td><td>Suica/Pasmo/Icoca digital (nur iPhone)</td></tr>
             <tr><td><strong>Weather News</strong></td><td>Sehr genaue Wettervorhersage für Japan</td></tr>
           </tbody>
         </table>
@@ -375,7 +456,7 @@
         <div class="checklist">
           <ul>
             <li>Japan Rail Pass kaufen (wenn du Tagesausflüge planst)</li>
-            <li>Suica-Karte am Flughafen holen (oder Suica-App einrichten)</li>
+            <li>Suica-Karte am Flughafen holen (Android) oder Suica/Pasmo/Icoca in der Apple Wallet einrichten (iPhone)</li>
             <li>SIM-Karte oder Pocket WiFi vorbereiten</li>
             <li>Google Maps offline für Tokio herunterladen</li>
             <li>Google Translate installieren (Kamerafunktion ist Gold wert!)</li>
@@ -395,25 +476,57 @@
 
         <h2>1. The Suica Card – your most important travel tool</h2>
 
-        <p>The <span class="hl">Suica card</span> is a rechargeable prepaid card you can use on virtually all public transport in Japan: metro, buses, regional trains. But it also works at convenience stores, vending machines and many restaurants. In short: Suica is your everyday companion.</p>
+        <p>The <span class="hl">Suica card</span> is a rechargeable prepaid card you can use on virtually all public transport in Japan: metro, buses, regional trains. But it also works at convenience stores, vending machines and many restaurants. In short: Suica is your everyday companion. Pasmo and Icoca are just different providers of the same technology – fully interchangeable, grab whichever is available.</p>
 
-        <div class="option-grid">
-          <div class="option-card recommended">
-            <span class="recommended-badge">Recommended</span>
-            <h4>At the airport machine</h4>
-            <p>Green JR East machines right after arrival. 500 yen deposit, load 3,000–5,000 yen to start.</p>
+        <h3>iPhone only: use Wallet instead of a separate app</h3>
+        <p><strong>Don't</strong> download the separate Suica app from the App Store – instead, add Suica, Pasmo or Icoca directly to <span class="hl">Apple Wallet</span> (Wallet app → "+" → Transit Card). You can then top up anytime via Apple Pay, and your phone alone taps through the gate.</p>
+
+        <div class="merit-grid">
+          <div class="merit-col merit-col--yes">
+            <h4>Merits</h4>
+            <ul>
+              <li>No digging for a card – your phone is enough at the gate</li>
+              <li>Top up anytime via Apple Pay, even without a machine</li>
+              <li>Balance &amp; history visible right in the Wallet app</li>
+              <li>Can't get lost like a physical card</li>
+            </ul>
           </div>
-          <div class="option-card">
-            <h4>Suica App (iPhone)</h4>
-            <p>Download from the Japanese App Store, pay with Apple Pay. Convenient – no need to dig out a card.</p>
-          </div>
-          <div class="option-card">
-            <h4>Pasmo Card</h4>
-            <p>Essentially the same as Suica, different provider. Works everywhere the same – just grab whichever is available.</p>
+          <div class="merit-col merit-col--no">
+            <h4>Demerits</h4>
+            <ul>
+              <li>Only works with an iPhone (Apple Wallet)</li>
+              <li>Dead battery means no access through the gate</li>
+              <li>First-time setup takes a few minutes</li>
+              <li>Not every card can be set up with every Apple ID/region – check beforehand</li>
+            </ul>
           </div>
         </div>
 
-        <div class="tip-box"><p><strong>My tip:</strong> Always load more than you think you'll need. If the balance runs out, the gate blocks – embarrassing, and you'll have to find a top-up machine.</p></div>
+        <h3>Android: get a card right at the airport</h3>
+        <p>On Android, setting this up through Google Wallet with a foreign account is often clunky or simply unreliable. Easier: get a <span class="hl">tourist Suica (Welcome Suica)</span> or a regular Suica card straight from the machine at the airport.</p>
+
+        <div class="merit-grid">
+          <div class="merit-col merit-col--yes">
+            <h4>Merits</h4>
+            <ul>
+              <li>Works with any phone – or with none at all</li>
+              <li>No battery needed, just tap it on the reader</li>
+              <li>Topped up at any machine in seconds</li>
+              <li>Regular card: 500 yen deposit refundable when returned</li>
+            </ul>
+          </div>
+          <div class="merit-col merit-col--no">
+            <h4>Demerits</h4>
+            <ul>
+              <li>Can get lost or forgotten</li>
+              <li>One more thing to carry in your wallet</li>
+              <li>You'll have to queue at a machine to top up</li>
+              <li>Welcome Suica: only valid 28 days, no deposit but also not refundable</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tip-box"><p><strong>My tip:</strong> Whether Wallet or physical card – always load more than you think you'll need. If the balance runs out, the gate blocks – embarrassing, and you'll have to find a top-up machine.</p></div>
 
         <h2>2. Japan Rail Pass – is it worth it?</h2>
 
@@ -473,7 +586,7 @@
             <tr><td><strong>Hyperdia</strong></td><td>Exact train times and prices</td></tr>
             <tr><td><strong>Tabelog</strong></td><td>Restaurant reviews (Japanese Yelp)</td></tr>
             <tr><td><strong>LINE</strong></td><td>Most-used chat app in Japan</td></tr>
-            <tr><td><strong>Suica App</strong></td><td>Digital Suica card (iPhone)</td></tr>
+            <tr><td><strong>Apple Wallet</strong></td><td>Digital Suica/Pasmo/Icoca (iPhone only)</td></tr>
             <tr><td><strong>Weather News</strong></td><td>Very accurate Japan weather forecasts</td></tr>
           </tbody>
         </table>
@@ -482,7 +595,7 @@
         <div class="checklist">
           <ul>
             <li>Buy Japan Rail Pass (if planning day trips)</li>
-            <li>Get Suica card at the airport (or set up the Suica App)</li>
+            <li>Get a Suica card at the airport (Android) or set up Suica/Pasmo/Icoca in Apple Wallet (iPhone)</li>
             <li>Arrange SIM card or Pocket WiFi</li>
             <li>Download Google Maps offline for Tokyo</li>
             <li>Install Google Translate (camera function is invaluable!)</li>
